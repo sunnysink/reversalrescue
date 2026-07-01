@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Reversal Rescue | High Priestess Tarot School</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lustria&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --parchment: #F8F1E3;
+  --parchment-2: #F0E7D4;
+  --white-panel: #FFFDF8;
+  --ink: #2E2A3D;
+  --ink-dim: #635C77;
+  --ink-faint: #948CA8;
+  --indigo: #4B4080;
+  --indigo-lt: #7A6BB0;
+  --indigo-dk: #332A5C;
+  --lavender: #C6B8E8;
+  --lavender-lt: #E7DDF9;
+  --gold: #C9A24B;
+  --line: rgba(75,64,128,0.16);
+  --serif: 'Lustria', Georgia, serif;
+  --sans: 'Karla', system-ui, -apple-system, sans-serif;
+}
+
+html { font-size: 16px; }
+html, body { height: 100%; }
+body {
+  font-family: var(--sans);
+  background: var(--parchment);
+  color: var(--ink);
+  min-height: 100vh;
+  line-height: 1.65;
+  overflow-x: hidden;
+  position: relative;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* shimmering parchment texture */
+body::before {
+  content: "";
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/></svg>");
+  opacity: 0.05;
+  pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: multiply;
+}
+body::after {
+  content: "";
+  position: fixed; inset: -20% -20%;
+  background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.55) 45%, rgba(255,255,255,0.55) 50%, transparent 65%);
+  background-size: 220% 220%;
+  animation: sheen 14s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.6;
+}
+@keyframes sheen {
+  0%, 100% { background-position: 0% 0%; }
+  50% { background-position: 100% 100%; }
+}
+
+.orb { position: fixed; border-radius: 50%; filter: blur(90px); pointer-events: none; z-index: 0; }
+.orb-1 { width: 480px; height: 480px; top: -160px; left: -140px;
+  background: radial-gradient(circle, var(--indigo) 0%, transparent 70%); opacity: 0.18; }
+.orb-2 { width: 520px; height: 520px; bottom: -200px; right: -160px;
+  background: radial-gradient(circle, var(--lavender) 0%, transparent 70%); opacity: 0.35; }
+.orb-3 { width: 360px; height: 360px; top: 40%; right: 10%;
+  background: radial-gradient(circle, var(--gold) 0%, transparent 70%); opacity: 0.10; }
+
+.wrap { position: relative; z-index: 2; max-width: 760px; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
+
+/* header */
+.header { text-align: center; margin-bottom: 2.25rem; }
+.eyebrow {
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--indigo);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.1rem, 6vw, 3rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--indigo-dk);
+}
+.lede {
+  font-family: var(--sans);
+  font-size: 1rem;
+  color: var(--ink-dim);
+  margin-top: 0.85rem;
+  max-width: 480px;
+  margin-left: auto; margin-right: auto;
+}
+
+.default-badge {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  margin-top: 1.25rem;
+  padding: 0.45rem 0.9rem;
+  background: var(--white-panel);
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  font-size: 0.8125rem;
+  color: var(--ink-dim);
+  box-shadow: 0 2px 14px rgba(75,64,128,0.08);
+}
+.default-badge strong { color: var(--indigo-dk); font-weight: 600; }
+
+/* nav */
+.tabs {
+  display: flex; flex-wrap: wrap; gap: 0.5rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+.tab-btn {
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.65rem 1.15rem;
+  border-radius: 30px;
+  border: 1px solid var(--line);
+  background: var(--white-panel);
+  color: var(--ink-dim);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+.tab-btn:hover { border-color: var(--indigo-lt); color: var(--indigo-dk); }
+.tab-btn.active {
+  background: var(--indigo);
+  color: #FBF8FF;
+  border-color: var(--indigo);
+  box-shadow: 0 6px 20px rgba(75,64,128,0.28);
+}
+
+.panel { display: none; }
+.panel.active { display: block; animation: rise 0.5s cubic-bezier(0.4,0,0.2,1); }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.card {
+  background: var(--white-panel);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 10px 34px rgba(75,64,128,0.10);
+}
+
+/* Lenses tab */
+.lens-card { margin-bottom: 1rem; overflow: hidden; }
+.lens-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; padding: 1.25rem 1.4rem; cursor: pointer;
+}
+.lens-head-text h3 {
+  font-family: var(--serif); font-weight: 400;
+  font-size: 1.3rem; color: var(--indigo-dk); margin-bottom: 0.25rem;
+}
+.lens-head-text p { font-size: 0.9375rem; color: var(--ink-dim); }
+.lens-chevron {
+  font-size: 1.1rem; color: var(--indigo-lt);
+  transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+  flex-shrink: 0;
+}
+.lens-card.open .lens-chevron { transform: rotate(180deg); }
+
+.lens-body-outer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.4s cubic-bezier(0.4,0,0.2,1); }
+.lens-card.open .lens-body-outer { grid-template-rows: 1fr; }
+.lens-body-inner { overflow: hidden; }
+.lens-body { padding: 0 1.4rem 1.4rem; border-top: 1px solid var(--line); }
+.lens-body-inner .lens-body { padding-top: 1.1rem; }
+
+.method-intro { text-align: center; font-size: 0.9375rem; color: var(--ink-dim); max-width: 480px; margin: 0 auto 1.5rem; }
+.method-intro strong { color: var(--indigo-dk); }
+.method-eyebrow { font-size: 0.8125rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--indigo); font-weight: 700; margin-bottom: 0.35rem; }
+.lens-label { font-size: 0.8125rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--indigo); font-weight: 700; margin-bottom: 0.3rem; }
+.lens-question { font-family: var(--serif); font-size: 1.05rem; color: var(--ink); margin-bottom: 1rem; line-height: 1.5; }
+.lens-example { font-size: 0.9375rem; color: var(--ink-dim); font-style: italic; margin-bottom: 1.1rem; line-height: 1.6; }
+
+.star-btn {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-family: var(--sans); font-size: 0.8125rem; font-weight: 600;
+  padding: 0.5rem 0.9rem; border-radius: 30px;
+  border: 1px solid var(--line); background: var(--parchment);
+  color: var(--ink-dim); cursor: pointer; transition: all 0.25s ease;
+}
+.star-btn:hover { border-color: var(--gold); }
+.star-btn.is-default { background: var(--indigo); color: #FBF8FF; border-color: var(--indigo); }
+
+/* generic buttons */
+.btn-primary {
+  font-family: var(--sans); font-weight: 700; font-size: 0.9375rem;
+  background: var(--indigo); color: #FBF8FF;
+  border: none; padding: 0.9rem 1.6rem; border-radius: 30px;
+  cursor: pointer; box-shadow: 0 8px 24px rgba(75,64,128,0.3);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(75,64,128,0.36); }
+.btn-secondary {
+  font-family: var(--sans); font-weight: 600; font-size: 0.875rem;
+  background: transparent; color: var(--indigo-dk);
+  border: 1px solid var(--line); padding: 0.75rem 1.3rem; border-radius: 30px;
+  cursor: pointer; transition: all 0.25s ease;
+}
+.btn-secondary:hover { border-color: var(--indigo-lt); background: var(--lavender-lt); }
+
+/* Rescue Mode */
+.rescue-panel { padding: 2.5rem 1.75rem; text-align: center; }
+.rescue-panel h2 { font-family: var(--serif); font-weight: 400; font-size: 1.6rem; color: var(--indigo-dk); margin-bottom: 0.6rem; }
+.rescue-panel .sub { font-size: 0.9375rem; color: var(--ink-dim); margin-bottom: 1.75rem; }
+
+.breath-orb {
+  width: 130px; height: 130px; border-radius: 50%; margin: 0 auto 1.75rem;
+  background: radial-gradient(circle at 40% 35%, var(--lavender-lt), var(--lavender) 55%, var(--indigo-lt) 100%);
+  box-shadow: 0 0 50px rgba(198,184,232,0.55);
+  animation: breathe 6s ease-in-out infinite;
+}
+@keyframes breathe { 0%,100% { transform: scale(0.85); } 50% { transform: scale(1.05); } }
+
+.lens-choice-row { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-bottom: 1.25rem; }
+.lens-choice-btn {
+  font-family: var(--sans); font-size: 0.875rem; font-weight: 600;
+  padding: 0.7rem 1.1rem; border-radius: 14px;
+  border: 1px solid var(--line); background: var(--parchment);
+  color: var(--ink); cursor: pointer; transition: all 0.25s ease;
+}
+.lens-choice-btn:hover { border-color: var(--indigo-lt); }
+
+.field-row { margin-bottom: 1.25rem; text-align: left; }
+.field-row label { display: block; font-size: 0.8125rem; font-weight: 600; color: var(--ink-dim); margin-bottom: 0.4rem; }
+.field-row input {
+  width: 100%; font-family: var(--sans); font-size: 0.9375rem;
+  padding: 0.75rem 0.9rem; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--parchment);
+  color: var(--ink);
+}
+.field-row input:focus { outline: none; border-color: var(--indigo-lt); }
+
+.sentence-box {
+  background: var(--lavender-lt); border: 1px solid var(--line);
+  border-radius: 16px; padding: 1.25rem 1.4rem; margin-bottom: 1.5rem;
+  font-family: var(--serif); font-size: 1.15rem; color: var(--indigo-dk);
+  text-align: left; line-height: 1.55;
+}
+.sentence-box .blank-fill { font-weight: 700; border-bottom: 2px dotted var(--indigo); }
+
+.btn-row { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; }
+
+/* Practice mode */
+.practice-card-name { font-family: var(--serif); font-size: 1.9rem; color: var(--indigo-dk); margin-bottom: 0.35rem; }
+.practice-reversed-tag {
+  display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--indigo); background: var(--lavender-lt);
+  padding: 0.25rem 0.7rem; border-radius: 20px; margin-bottom: 1.4rem;
+}
+.practice-lens-tag { font-size: 0.875rem; color: var(--ink-dim); margin-bottom: 0.6rem; }
+.practice-lens-tag strong { color: var(--indigo-dk); }
+
+/* Pocket reference */
+.pocket-panel { padding: 2rem 1.75rem; }
+.pocket-title { text-align: center; font-size: 0.8125rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-faint); font-weight: 700; margin-bottom: 0.6rem; }
+.pocket-sub { text-align: center; font-size: 0.9375rem; color: var(--ink-dim); max-width: 440px; margin: 0 auto 1.5rem; }
+.pocket-item { padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+.pocket-item:last-child { border-bottom: none; }
+.pocket-item h4 { font-family: var(--serif); font-weight: 400; font-size: 1.15rem; color: var(--indigo-dk); margin-bottom: 0.3rem; }
+.pocket-item p { font-size: 0.9375rem; color: var(--ink-dim); }
+
+footer { text-align: center; margin-top: 3rem; }
+.footer-cta {
+  padding: 2rem 1.5rem;
+  background: var(--white-panel);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 10px 34px rgba(75,64,128,0.10);
+  margin-bottom: 1.5rem;
+}
+.footer-cta-head {
+  font-family: var(--serif); font-size: 1.4rem; font-weight: 400;
+  color: var(--indigo-dk); margin-bottom: 0.75rem;
+}
+.footer-cta-body {
+  font-family: var(--sans); font-size: 0.9375rem;
+  color: var(--ink-dim); max-width: 480px;
+  margin: 0 auto 1.4rem; line-height: 1.65;
+}
+.footer-btn { display: inline-block; text-decoration: none; }
+.footer-cta-price { font-size: 0.8125rem; color: var(--ink-faint); margin-top: 0.75rem; }
+.footer-tag { font-size: 0.8125rem; color: var(--ink-faint); margin-top: 1.5rem; }
+
+.hidden { display: none !important; }
+
+@media (max-width: 480px) {
+  .wrap { padding: 2rem 1.1rem 4rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<div class="wrap">
+
+  <div class="header">
+    <div class="eyebrow">High Priestess Tarot School</div>
+    <h1>The Reversal Rescue</h1>
+    <p class="lede">Three calm ways to read any reversed card — even when your mind goes completely blank.</p>
+    <div class="default-badge" id="defaultBadge">No default method set yet — pick one below</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="lenses">The Three Methods</button>
+    <button class="tab-btn" data-tab="rescue">Rescue Mode</button>
+    <button class="tab-btn" data-tab="practice">Practice Mode</button>
+    <button class="tab-btn" data-tab="pocket">Pocket Reference</button>
+  </div>
+
+  <!-- LENSES -->
+  <div class="panel active" id="panel-lenses"></div>
+
+  <!-- RESCUE MODE -->
+  <div class="panel" id="panel-rescue">
+    <div class="card rescue-panel" id="rescueStage"></div>
+  </div>
+
+  <!-- PRACTICE MODE -->
+  <div class="panel" id="panel-practice">
+    <div class="card rescue-panel" id="practiceStage"></div>
+  </div>
+
+  <!-- POCKET REFERENCE -->
+  <div class="panel" id="panel-pocket">
+    <div class="card pocket-panel">
+      <div class="pocket-title">📌 Pocket Reference — screenshot this</div>
+      <p class="pocket-sub">Three methods you can use on any reversed card, anytime one throws you.</p>
+      <div id="pocketList"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-cta">
+      <p class="footer-cta-head">Reversals are just the beginning.</p>
+      <p class="footer-cta-body">Inside High Priestess Tarot School, you get the full 33-lesson core course, five bonus trainings, the Tarot Reflections Journal, biweekly Q&amp;A calls, and a community of readers building real confidence right alongside you.</p>
+      <a class="btn-primary footer-btn" href="https://highpriestessts.com/hpts-option" target="_blank" rel="noopener">Yes, I Want Real Reading Confidence</a>
+      <p class="footer-cta-price">$7/mo &middot; cancel anytime</p>
+    </div>
+    <p class="footer-tag">A free tool from High Priestess Tarot School 🔮</p>
+  </footer>
+</div>
+
+<script>
+const LENSES = [
+  {
+    id: 'dimmer',
+    num: 'Method One',
+    name: 'The Dimmer Switch',
+    tagline: "The energy isn't gone. It's just turned down low.",
+    question: 'Where is this energy present in my life right now, just running on low?',
+    example: 'The Sun reversed isn\'t "no more joy." It\'s joy on a dimmer — still there, just dim enough that you stopped noticing it. Ask where warmth is present but quiet.',
+    blank: (fill) => `Where is ${fill ? '<span class="blank-fill">' + fill + '</span>' : '<span class="blank-fill">___</span>'} present in my life right now, just running on low?`
+  },
+  {
+    id: 'inward',
+    num: 'Method Two',
+    name: 'The Inward Turn',
+    tagline: "The energy didn't disappear. It went inside instead of out.",
+    question: 'Where is this happening inside me instead of out in the open?',
+    example: 'The Empress reversed doesn\'t mean nurturing is gone. It often means the nurturing turned inward — or got redirected everywhere except toward yourself.',
+    blank: (fill) => `Where is ${fill ? '<span class="blank-fill">' + fill + '</span>' : '<span class="blank-fill">___</span>'} happening inside me instead of out in the open?`
+  },
+  {
+    id: 'block',
+    num: 'Method Three',
+    name: 'The Block Question',
+    tagline: 'Something upright is being blocked. Find the obstacle, not a new meaning.',
+    question: "What's actually standing between me and this card's energy?",
+    example: 'Two of Wands reversed isn\'t a new card. It\'s the Two of Wands with something in the way of the plan. Ask what the real obstacle is before you reach for a new meaning.',
+    blank: (fill) => `What's actually standing between me and ${fill ? '<span class="blank-fill">' + fill + '</span>' : '<span class="blank-fill">___</span>'}?`
+  }
+];
+
+const TAROT_CARDS = [
+  'The Fool','The Magician','The High Priestess','The Empress','The Emperor','The Hierophant',
+  'The Lovers','The Chariot','Strength','The Hermit','Wheel of Fortune','Justice',
+  'The Hanged Man','Death','Temperance','The Devil','The Tower','The Star',
+  'The Moon','The Sun','Judgement','The World',
+  'Ace of Wands','Two of Wands','Three of Wands','Four of Wands','Five of Wands','Six of Wands',
+  'Seven of Wands','Eight of Wands','Nine of Wands','Ten of Wands','Page of Wands','Knight of Wands','Queen of Wands','King of Wands',
+  'Ace of Cups','Two of Cups','Three of Cups','Four of Cups','Five of Cups','Six of Cups',
+  'Seven of Cups','Eight of Cups','Nine of Cups','Ten of Cups','Page of Cups','Knight of Cups','Queen of Cups','King of Cups',
+  'Ace of Swords','Two of Swords','Three of Swords','Four of Swords','Five of Swords','Six of Swords',
+  'Seven of Swords','Eight of Swords','Nine of Swords','Ten of Swords','Page of Swords','Knight of Swords','Queen of Swords','King of Swords',
+  'Ace of Pentacles','Two of Pentacles','Three of Pentacles','Four of Pentacles','Five of Pentacles','Six of Pentacles',
+  'Seven of Pentacles','Eight of Pentacles','Nine of Pentacles','Ten of Pentacles','Page of Pentacles','Knight of Pentacles','Queen of Pentacles','King of Pentacles'
+];
+
+let defaultLensId = localStorage.getItem('reversalRescueDefaultLens') || null;
+let rescueStep = 0;
+let rescueLens = null;
+let rescueCardName = '';
+let rescueFill = '';
+
+function lensById(id) { return LENSES.find(l => l.id === id); }
+
+function updateDefaultBadge() {
+  const badge = document.getElementById('defaultBadge');
+  if (defaultLensId) {
+    badge.innerHTML = `Default method: <strong>${lensById(defaultLensId).name}</strong>`;
+  } else {
+    badge.textContent = 'No default method set yet — pick one below';
+  }
+}
+
+function setDefaultLens(id) {
+  defaultLensId = (defaultLensId === id) ? null : id;
+  if (defaultLensId) {
+    localStorage.setItem('reversalRescueDefaultLens', defaultLensId);
+  } else {
+    localStorage.removeItem('reversalRescueDefaultLens');
+  }
+  updateDefaultBadge();
+  renderLenses();
+}
+
+function renderLenses() {
+  const container = document.getElementById('panel-lenses');
+  container.innerHTML = `
+    <div class="method-intro"><strong>Pick one as your default</strong> — that's the method you reach for first when a reversal throws you.</div>
+  ` + LENSES.map(l => `
+    <div class="card lens-card" id="lensCard-${l.id}">
+      <div class="lens-head" onclick="toggleLens('${l.id}')">
+        <div class="lens-head-text">
+          <div class="method-eyebrow">${l.num}</div>
+          <h3>${l.name}</h3>
+          <p>${l.tagline}</p>
+        </div>
+        <div class="lens-chevron">⌄</div>
+      </div>
+      <div class="lens-body-outer"><div class="lens-body-inner"><div class="lens-body">
+        <div class="lens-label">Guiding Question</div>
+        <div class="lens-question">${l.question}</div>
+        <div class="lens-example">${l.example}</div>
+        <button class="star-btn ${defaultLensId === l.id ? 'is-default' : ''}" onclick="event.stopPropagation(); setDefaultLens('${l.id}')">
+          ${defaultLensId === l.id ? '✦ Your default method' : '☆ Set as my default method'}
+        </button>
+      </div></div></div>
+    </div>
+  `).join('');
+}
+
+function toggleLens(id) {
+  const el = document.getElementById('lensCard-' + id);
+  el.classList.toggle('open');
+}
+
+function renderPocket() {
+  document.getElementById('pocketList').innerHTML = LENSES.map(l => `
+    <div class="pocket-item">
+      <div class="method-eyebrow">${l.num}</div>
+      <h4>${l.name}</h4>
+      <p><strong>Ask:</strong> ${l.question}</p>
+    </div>
+  `).join('');
+}
+
+/* ---- Tabs ---- */
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+    if (btn.dataset.tab === 'rescue' && rescueStep === 0) renderRescueStart();
+    if (btn.dataset.tab === 'practice') renderPracticeStart();
+  });
+});
+
+/* ---- Rescue Mode ---- */
+function renderRescueStart() {
+  rescueStep = 0; rescueLens = null; rescueCardName = ''; rescueFill = '';
+  document.getElementById('rescueStage').innerHTML = `
+    <h2>Mind gone blank mid-reading?</h2>
+    <p class="sub">This is your reset button. Three quick steps — one breath, one method, one fill-in-the-blank question — and you'll have something real to say out loud. No pressure to be right, just to begin.</p>
+    <button class="btn-primary" onclick="rescueBreathStep()">🌬 My Mind Went Blank</button>
+  `;
+}
+
+function rescueBreathStep() {
+  rescueStep = 1;
+  document.getElementById('rescueStage').innerHTML = `
+    <div class="breath-orb"></div>
+    <h2>Take one slow breath.</h2>
+    <p class="sub">In... and out. You don't need the answer yet. You just need one sentence.</p>
+    <button class="btn-primary" onclick="rescueLensStep()">I'm Ready</button>
+  `;
+}
+
+function rescueLensStep() {
+  rescueStep = 2;
+  document.getElementById('rescueStage').innerHTML = `
+    <h2>Pick a method</h2>
+    <p class="sub">Choose the one that feels right, or let the tool pick for you.</p>
+    <div class="lens-choice-row">
+      ${LENSES.map(l => `<button class="lens-choice-btn" onclick="pickRescueLens('${l.id}')">${l.name}</button>`).join('')}
+    </div>
+    <button class="btn-secondary" onclick="pickRescueLens('auto')">Let the tool pick</button>
+  `;
+}
+
+function pickRescueLens(id) {
+  let note = '';
+  if (id === 'auto') {
+    if (defaultLensId) {
+      id = defaultLensId;
+      note = ' — your default method';
+    } else {
+      id = LENSES[Math.floor(Math.random() * LENSES.length)].id;
+      note = ' — picked at random. Notice if this one wants to become your default.';
+    }
+  }
+  rescueLens = id;
+  rescueFillStep(note);
+}
+
+function rescueFillStep(note) {
+  rescueStep = 3;
+  const l = lensById(rescueLens);
+  document.getElementById('rescueStage').innerHTML = `
+    <h2>${l.name}${note ? '' : ''}</h2>
+    <p class="sub">${note || l.tagline}</p>
+    <div class="field-row">
+      <label>Which card flipped on you? (optional)</label>
+      <input type="text" id="rescueCardInput" placeholder="e.g. The Tower" oninput="updateSentence()" value="${rescueCardName}">
+    </div>
+    <div class="field-row">
+      <label>Fill in the blank — what energy are you working with?</label>
+      <input type="text" id="rescueFillInput" placeholder="e.g. confidence, rest, honesty" oninput="updateSentence()" value="${rescueFill}">
+    </div>
+    <div class="sentence-box" id="sentenceBox">${l.blank(rescueFill)}</div>
+    <div class="btn-row">
+      <button class="btn-secondary" onclick="rescueLensStep()">Try a Different Method</button>
+      <button class="btn-primary" onclick="renderRescueStart()">Rescue Another Card</button>
+    </div>
+  `;
+}
+
+function updateSentence() {
+  rescueCardName = document.getElementById('rescueCardInput').value;
+  rescueFill = document.getElementById('rescueFillInput').value;
+  const l = lensById(rescueLens);
+  const prefix = rescueCardName ? `<strong>${rescueCardName} reversed.</strong><br>` : '';
+  document.getElementById('sentenceBox').innerHTML = prefix + l.blank(rescueFill);
+}
+
+/* ---- Practice Mode ---- */
+function renderPracticeStart() {
+  document.getElementById('practiceStage').innerHTML = `
+    <h2>Build the muscle before a real reading goes sideways.</h2>
+    <p class="sub">You'll get a random card and a random method — on purpose, no real stakes. Ask that method's guiding question out loud, like you would in an actual reading. The more reps you get here, the less a blank mind will throw you when it counts.</p>
+    <button class="btn-primary" onclick="drawPracticeCard()">Draw a Practice Card</button>
+  `;
+}
+
+function drawPracticeCard() {
+  const card = TAROT_CARDS[Math.floor(Math.random() * TAROT_CARDS.length)];
+  const lens = LENSES[Math.floor(Math.random() * LENSES.length)];
+  document.getElementById('practiceStage').innerHTML = `
+    <div class="practice-card-name">${card}</div>
+    <div class="practice-reversed-tag">Reversed</div>
+    <div class="practice-lens-tag">Read it through <strong>${lens.name}</strong></div>
+    <div class="sentence-box">${lens.blank('')}</div>
+    <div class="btn-row">
+      <button class="btn-primary" onclick="drawPracticeCard()">Draw Another</button>
+    </div>
+  `;
+}
+
+/* ---- Init ---- */
+renderLenses();
+renderPocket();
+renderRescueStart();
+renderPracticeStart();
+updateDefaultBadge();
+</script>
+</body>
+</html>
